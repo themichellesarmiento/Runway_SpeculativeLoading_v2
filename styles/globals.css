@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --primary: #100C08;/* primarily text*/
+  --accent-one: #F5F5F5;/* card backgrounds*/
+  --accent-two: #E9D66B;
+  --accent-three: #FF91AF;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-primary: var(--primary);
+  --color-accent-one: var(--accent-one);
+  --color-accent-two: var(--accent-two);
+  --color-accent-three: var(--accent-three);
+  --font-sans: var(--font-hanken-grotesk);
+  --font-mono: var(--font-hanken-grotesk);
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+html {
+  height: 100vh;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-hanken-grotesk);
+  margin: 0;
+  min-height: 100%;
+}

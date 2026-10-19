@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import { Hanken_Grotesk } from "next/font/google";
+import "@/styles/globals.css";
+import Header from "@/components/Header";
+import { PerfModeProvider } from "@/context/PerformanceContext";
+import PerfOverlay from "@/components/Performance/PerformanceOverlay";
+
+const hankenGrotesk = Hanken_Grotesk({
+  variable: '--font-hanken-grotesk',
+  subsets: ["latin"],
+  weight: ['100', '200', '300', '400', '500', '600', '700'],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Runway",
+  description: "Speculative Loading / Optimistic UI",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      data-scroll-behavior='smooth'
+      className={`${hankenGrotesk.variable} h-full antialiased font-sans`}>
+      <body className="min-h-full flex flex-col">
+        <PerfModeProvider>
+        <Header />
+        <main className="w-full mx-auto px-6 py-6">
+          {children}
+        </main>
+        <PerfOverlay/>
+        </PerfModeProvider>
+      </body>
+    </html>
+  );
+}
