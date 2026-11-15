@@ -2,11 +2,10 @@
 
 :root {
   --background: #fafafa;
-  --primary: #0f0d0b; /* Deep editorial black */
-  --accent-one: #f2f1ed; /* Warm stone for cards */
+  --primary: #0f0d0b;
+  --accent-one: #f2f1ed;
   --accent-two: #e2d268; /* Champagne gold accent */
-  --accent-three: #ff8ba1; /* Tech blush coral */
-  --border-subtle: rgba(15, 13, 11, 0.08);
+  --accent-three: #ff8ba1; 
 }
 
 @theme inline {
@@ -34,8 +33,6 @@ body {
   font-family: var(--font-hanken-grotesk);
   margin: 0;
   min-height: 100%;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 .font-display {

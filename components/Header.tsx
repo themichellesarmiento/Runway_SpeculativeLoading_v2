@@ -3,9 +3,9 @@ import PerfModeToggle from "./Performance/PerformanceModeToggle";
 
 const Header = () => {
   return (
-    <header className="bg-accent-two">
+    <header className="bg-accent-two border-b-2 border-primary/80">
       <div className="w-full mx-auto px-6 py-5 flex items-center justify-between">
-        <Link href="/" className="text-xl md:text-2xl font-black tracking-wide font-display uppercase">Runway</Link>
+        <Link href="/" className="text-2xl md:text-3xl font-black tracking-wide font-display uppercase">Runway</Link>
         <nav className="flex items-center gap-6 text-lg m:text-xl font-medium">
           <PerfModeToggle/>
           <Link href="/products"

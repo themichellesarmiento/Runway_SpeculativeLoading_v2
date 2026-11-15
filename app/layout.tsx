@@ -35,7 +35,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <PerfModeProvider>
           <Header />
-          <main className="w-full mx-auto px-6 py-6">
+          <main className="w-full mx-auto px-6 py-4">
             {children}
           </main>
           <PerfOverlay />
