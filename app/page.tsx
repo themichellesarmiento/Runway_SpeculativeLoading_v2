@@ -5,8 +5,8 @@ const Home =()=>{
   return (
     <div className="-mx-6 md:-mx-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-2">
-        <HeroCard imageSrc="/images/area_lo_sneaker.png" alt="Runway sneakers, front view" title="New In" name="Aero Glide" />
-        <HeroCard imageSrc="/images/daze_runner.png" alt="Runway sneakers, side view" title="Just Landed" name="Trail Runner" />
+        <HeroCard imageSrc="/images/aero_glide_green_hero.jpg" alt="Runway sneakers, front view" title="New In" name="Aero Glide" />
+        <HeroCard imageSrc="/images/trail_runner_hero.jpg" alt="Runway sneakers, side view" title="Just Landed" name="Trail Runner" />
       </div>
 
       <Link

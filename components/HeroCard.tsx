@@ -18,7 +18,7 @@ const HeroCard = ({ imageSrc, title, name, alt }: HeroCardProps) => {
       <div className="absolute inset-0 bg-linear-to-t from-primary/60 via-transparent to-transparent" />
       <div className="absolute bottom-6 left-6 text-background">
         <p className="text-lg font-semibold tracking-widest uppercase opacity-70 mb-1">{title}</p>
-        <p className="text-2xl font-bold">{name}</p>
+        <p className="text-4xl md:text-5xl text-primary font-bold">{name}</p>
       </div>
     </Link>
   )
