@@ -1,31 +1,33 @@
 import Link from "next/link";
 import { type Product } from "@/types/models";
 
-export default function ProductCard({ product }: { product: Product }) {
+const ProductCard = ({ product }: { product: Product }) => {
   return (
     <Link
       href={`/products/${product.id}`}
-      className="group block rounded-2xl bg-accent-one overflow-hidden transition-transform hover:-translate-y-1">
-      <div className="aspect-square bg-white/60 flex items-center justify-center relative">
+      className="group block p-3 rounded-2xl bg-accent-one hover:bg-[#ECE6DA] border border-primary/5 hover:border-primary/20 transition-all duration-200">
+      <div className="aspect-square rounded-xl bg-white/70 overflow-hidden flex items-center justify-center p-4 relative">
         {product.imageUrl ? (
-          <img
-            src={product.imageUrl}
-            alt={product.name}
-            className="w-full h-full object-cover"
-          />
+          <img src={product.imageUrl} alt={product.name}
+            className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" />
         ) : (
-          <span className="text-primary/30 text-sm">No image</span>
+          <span className="text-primary/30 text-xs font-mono">No image</span>
         )}
-        <span className="absolute top-3 right-3 rounded-full bg-accent-two text-primary text-sm font-bold px-3 py-1">
+      </div>
+      <div className="pt-3 pb-1 px-1 flex items-end justify-between gap-2">
+        <div className="min-w-0">
+          <h3 className="font-bold text-base leading-tight uppercase tracking-tight text-primary truncate">
+            {product.name}
+          </h3>
+          <p className="text-xs text-primary/60 mt-1 truncate">
+            {product.color} · size {product.size}
+          </p>
+        </div>
+        <span className="shrink-0 bg-primary text-accent-two rounded-md px-2.5 py-1 text-xs font-mono font-bold tracking-tight shadow-xs">
           {product.price} SEK
         </span>
-      </div>
-      <div className="p-4">
-        <h3 className="font-bold text-base leading-tight">{product.name}</h3>
-        <p className="text-sm text-primary/50 mt-1">
-          {product.color} · size {product.size}
-        </p>
       </div>
     </Link>
   );
 }
+export default ProductCard;

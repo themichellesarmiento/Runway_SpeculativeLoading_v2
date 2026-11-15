@@ -5,7 +5,7 @@ const Header = () => {
   return (
     <header className="bg-accent-two">
       <div className="w-full mx-auto px-6 py-5 flex items-center justify-between">
-        <Link href="/" className="text-xl md:text-2xl font-bold tracking-tight">Runway</Link>
+        <Link href="/" className="text-xl md:text-2xl font-black tracking-wide font-display uppercase">Runway</Link>
         <nav className="flex items-center gap-6 text-lg m:text-xl font-medium">
           <PerfModeToggle/>
           <Link href="/products"
