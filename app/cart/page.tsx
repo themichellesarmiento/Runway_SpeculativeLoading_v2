@@ -25,7 +25,13 @@ export default function Cart() {
     (state, action: OptimisticAction) => {
       switch (action.type) {
         case "remove":
-          return state.filter((item) => item.id !== action.itemId);
+          return state
+            .map((item) =>
+              item.id === action.itemId
+                ? { ...item, quantity: item.quantity - 1 }
+                : item
+            )
+            .filter((item) => item.quantity > 0);
         default:
           return state;
       }
@@ -36,7 +42,7 @@ export default function Cart() {
     setLoading(true);
     const res = await fetch("/api/cart");
     const data = await res.json();
-    setItems(data.items);
+    setItems(data.items || []);
     setLoading(false);
   }
 
@@ -44,12 +50,12 @@ export default function Cart() {
     loadCart();
   }, []);
 
-  async function handleRemove(itemId: string, quantity: number = 1) {
+  async function handleRemove(itemId: string) {
     markStart('remove-from-cart')
     startTransition(async () => {
       if (perfModeOn) {
         applyOptimistic({ type: "remove", itemId });
-        optimisticRemove(quantity)
+        optimisticRemove(1)
         logEvent(`Optimistic update: item removed from cart`);
 
         const result = markEnd("remove-from-cart");
