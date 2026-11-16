@@ -6,6 +6,7 @@ import { type CartItemWithProduct } from "@/types/models";
 import SpeculationRulesInjector from "@/components/SpeculativeLoading/SpeculationRulesInjector";
 import { usePerfMode } from "@/context/PerformanceContext";
 import { markStart, markEnd, saveRun } from "@/lib/perfMetrics";
+import { useCart } from "@/context/CartContext";
 
 type OptimisticAction = {
   type: 'remove';
@@ -17,6 +18,7 @@ export default function Cart() {
   const [loading, setLoading] = useState(true);
   const [, startTransition] = useTransition();
   const { perfModeOn, logEvent } = usePerfMode();
+  const { optimisticRemove, refreshCart } = useCart()
 
   const [optimisticItems, applyOptimistic] = useOptimistic(
     items,
@@ -42,11 +44,12 @@ export default function Cart() {
     loadCart();
   }, []);
 
-  async function handleRemove(itemId: string) {
+  async function handleRemove(itemId: string, quantity: number = 1) {
     markStart('remove-from-cart')
     startTransition(async () => {
       if (perfModeOn) {
         applyOptimistic({ type: "remove", itemId });
+        optimisticRemove(quantity)
         logEvent(`Optimistic update: item removed from cart`);
 
         const result = markEnd("remove-from-cart");
@@ -66,6 +69,7 @@ export default function Cart() {
         saveRun('remove-from-cart', true, 0, 'rolled-back')
       } finally {
         await loadCart();
+        await refreshCart();
 
         if (!perfModeOn) {
           /** perf mode OFF: no optimistic update happened, so the item

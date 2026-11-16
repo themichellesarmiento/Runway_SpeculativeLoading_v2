@@ -3,6 +3,7 @@
 import { usePerfMode } from "@/context/PerformanceContext";
 import { useState, useOptimistic, useTransition } from "react";
 import { markStart, markEnd, saveRun } from "@/lib/perfMetrics";
+import { useCart } from "@/context/CartContext";
 
 type Status = "idle" | "added" | "error";
 
@@ -11,12 +12,14 @@ const AddToCartButton = ({ productId }: { productId: string }) => {
   const [optimisticStatus, setOptimisticStatus] = useOptimistic(status, (current, next: Status) => next);
   const [isPending, startTransition] = useTransition();
   const { perfModeOn, logEvent } = usePerfMode();
+  const {optimisticAdd, refreshCart} = useCart()
 
   function handleAdd() {
     markStart('add-to-cart')
     startTransition(async () => {
       if (perfModeOn) {
         setOptimisticStatus('added') //SHOWN instantly, before server confirms anything
+        optimisticAdd(1)
         logEvent('Optimistic update: item added to cart')
 
         // FEEDBACK is visible essentially the instant this line ran —
@@ -37,6 +40,7 @@ const AddToCartButton = ({ productId }: { productId: string }) => {
         if (!res.ok) throw new Error("Request failed");
 
         setStatus('added') //real state agreed with the optimistic guess , cx added item to the cart
+        await refreshCart();
 
         if (!perfModeOn) {
           // perf mode OFF: the button only updates once the real
@@ -56,6 +60,7 @@ const AddToCartButton = ({ productId }: { productId: string }) => {
           logEvent('ROLLED BACK: server rejected the update')
           saveRun('add-to-cart', true, 0, 'rolled-back')
         }
+        await refreshCart();
         setTimeout(() => setStatus("idle"), 2000);
       }
     })

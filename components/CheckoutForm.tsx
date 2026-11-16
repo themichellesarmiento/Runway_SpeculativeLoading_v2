@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { getNavigationTiming, saveRun } from "@/lib/perfMetrics";
 import { usePerfMode } from "@/context/PerformanceContext";
+import { useCart } from "@/context/CartContext";
 
 export default function Checkout() {
   const [status, setStatus] = useState<"idle" | "processing">("idle");
@@ -11,6 +12,7 @@ export default function Checkout() {
   const { perfModeOn, mounted, logEvent } = usePerfMode();
   const hasLoggedTiming = useRef(false);
   const [error, setError] = useState<string | null>(null);
+  const { clearCart } = useCart();
 
   useEffect(() => {
     if (!mounted || hasLoggedTiming.current) return;
@@ -50,6 +52,7 @@ export default function Checkout() {
       if (!res.ok) throw new Error(`Checkout failed (${res.status})`);
       const order = await res.json();
       if (!order?.id) throw new Error("No order id returned");
+      clearCart();
       router.push(`/orders/${order.id}`);
     } catch (err) {
       logEvent(`Checkout failed: ${err instanceof Error ? err.message : "unknown error"}`);
