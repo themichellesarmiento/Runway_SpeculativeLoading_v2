@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { usePerfMode } from "@/context/PerformanceContext";
+import Link from "next/link";
 
 const PerfOverlay = () => {
   const { events, perfModeOn } = usePerfMode();
@@ -16,7 +17,7 @@ const PerfOverlay = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 font-sans">
+    <div className="fixed bottom-4 md:bottom-6 right-6 z-50 font-sans">
       {open ? (
         <div className="w-88 sm:w-96 max-h-96 flex flex-col rounded-2xl bg-primary text-background border-2 border-accent-two shadow-[0_12px_36px_rgba(16,12,8,0.45)] overflow-hidden animate-in fade-in zoom-in-95 duration-150">
           <div className="flex items-center justify-between px-4 py-3 bg-primary border-b border-background/15">
@@ -59,26 +60,33 @@ const PerfOverlay = () => {
           </div>
         </div>
       ) : (
-        <button
-          onClick={() => setOpen(true)}
-          className="flex items-center gap-2 bg-primary text-accent-two rounded-full h-12 px-5 text-sm font-semibold border-2 border-accent-two shadow-[0_8px_24px_rgba(16,12,8,0.3)] hover:bg-accent-two hover:text-primary transition-all duration-200 cursor-pointer group">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            className="group-hover:scale-110 transition-transform">
-            <path d="M3 12h4l3-8 4 16 3-8h4" />
-          </svg>
-          <span>Perf Log</span>
-          {events.length > 0 && (
-            <span className="ml-1 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-accent-three text-primary leading-none">
-              {events.length}
-            </span>
-          )}
-        </button>
+       <div className="flex items-center rounded-full bg-primary text-background shadow-xl border border-primary/20 overflow-hidden font-medium">
+          <button
+            onClick={() => setOpen(true)}
+            className="flex items-center gap-2 px-3.5 py-2 hover:bg-background/10 transition-colors"
+          >
+            <span
+              className={`w-2 h-2 rounded-full ${
+                perfModeOn ? "bg-accent-two animate-pulse" : "bg-background/40"
+              }`}
+            />
+            <span>Perf Log</span>
+            {events.length > 0 && (
+              <span className="ml-0.5 px-1.5 py-0.2 rounded-full bg-background/20 text-[10px]">
+                {events.length}
+              </span>
+            )}
+          </button>
+          <div className="h-4 w-px bg-background/20" />
+          <Link
+            href="/results"
+            className="px-3.5 py-2 text-accent-two font-semibold hover:bg-background/10 transition-colors flex items-center gap-1"
+          >
+            <span>Results</span>
+            <span className="text-[11px]">↗</span>
+          </Link>
+        </div>
+
       )}
     </div>
   );
