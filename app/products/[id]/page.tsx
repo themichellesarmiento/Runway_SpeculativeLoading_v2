@@ -31,7 +31,7 @@ export default async function ProductDetail({ params,
         <p className="text-sm text-primary/50">
           {product.color} · size {product.size}
         </p>
-        <div className="mt-4">
+        <div className="mt-4 mb-10 md:mb-0">
           <AddToCartButton productId={product.id} />
         </div>
       </div>
